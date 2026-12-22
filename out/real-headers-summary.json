@@ -1,0 +1,80 @@
+{
+ "headers": 20,
+ "check 2 passes": 20,
+ "body signature verifies at exactly one evolution": 20,
+ "those evolutions, sorted": [
+  5,
+  5,
+  10,
+  11,
+  11,
+  12,
+  13,
+  16,
+  23,
+  27,
+  28,
+  29,
+  35,
+  35,
+  36,
+  40,
+  45,
+  52,
+  52,
+  55
+ ],
+ "checks 1 to 3 pass with SlotsPerKESPeriod (file names)": {
+  "129600": [
+   "preprod_69638382.cbor",
+   "preprod_70070331.cbor",
+   "preprod_70070379.cbor",
+   "preprod_70070426.cbor",
+   "preprod_70070464.cbor",
+   "mainnet_blockheader_10817298.cbor",
+   "babbage4.block",
+   "babbage5.block",
+   "babbage7.block",
+   "babbage8.block",
+   "babbage9.block",
+   "babbage10.block",
+   "conway1.block",
+   "conway2.block",
+   "conway3.block",
+   "conway4.block"
+  ],
+  "86400": [
+   "babbage1.block",
+   "babbage2.block",
+   "babbage3.block",
+   "babbage6.block"
+  ]
+ },
+ "checks 1 to 3 pass with at least one candidate": 20,
+ "checks 1 to 3 pass with both candidates": 0,
+ "every SlotsPerKESPeriod that fits the whole group, lowest and highest": {
+  "129600": [
+   129576,
+   129607
+  ],
+  "86400": [
+   85830,
+   86547
+  ]
+ },
+ "header_body in shortest definite-length CBOR form": 20,
+ "VRF output equals hash of Gamma": 20,
+ "leader value / 2^256 below 1/20": 20,
+ "largest leader value / 2^256": 0.005447517980517809,
+ "issue numbers, min and max": [
+  0,
+  23
+ ],
+ "protocol versions": {
+  "9.1": 5,
+  "10.0": 2,
+  "7.0": 6,
+  "8.0": 4,
+  "9.0": 3
+ }
+}

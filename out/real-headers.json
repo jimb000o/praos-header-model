@@ -1,0 +1,864 @@
+{
+ "summary": {
+  "headers": 20,
+  "check 2 passes": 20,
+  "body signature verifies at exactly one evolution": 20,
+  "those evolutions, sorted": [
+   5,
+   5,
+   10,
+   11,
+   11,
+   12,
+   13,
+   16,
+   23,
+   27,
+   28,
+   29,
+   35,
+   35,
+   36,
+   40,
+   45,
+   52,
+   52,
+   55
+  ],
+  "checks 1 to 3 pass with SlotsPerKESPeriod (file names)": {
+   "129600": [
+    "preprod_69638382.cbor",
+    "preprod_70070331.cbor",
+    "preprod_70070379.cbor",
+    "preprod_70070426.cbor",
+    "preprod_70070464.cbor",
+    "mainnet_blockheader_10817298.cbor",
+    "babbage4.block",
+    "babbage5.block",
+    "babbage7.block",
+    "babbage8.block",
+    "babbage9.block",
+    "babbage10.block",
+    "conway1.block",
+    "conway2.block",
+    "conway3.block",
+    "conway4.block"
+   ],
+   "86400": [
+    "babbage1.block",
+    "babbage2.block",
+    "babbage3.block",
+    "babbage6.block"
+   ]
+  },
+  "checks 1 to 3 pass with at least one candidate": 20,
+  "checks 1 to 3 pass with both candidates": 0,
+  "every SlotsPerKESPeriod that fits the whole group, lowest and highest": {
+   "129600": [
+    129576,
+    129607
+   ],
+   "86400": [
+    85830,
+    86547
+   ]
+  },
+  "header_body in shortest definite-length CBOR form": 20,
+  "VRF output equals hash of Gamma": 20,
+  "leader value / 2^256 below 1/20": 20,
+  "largest leader value / 2^256": 0.005447517980517809,
+  "issue numbers, min and max": [
+   0,
+   23
+  ],
+  "protocol versions": {
+   "9.1": 5,
+   "10.0": 2,
+   "7.0": 6,
+   "8.0": 4,
+   "9.0": 3
+  }
+ },
+ "headers": [
+  {
+   "file": "preprod_69638382.cbor",
+   "source": "pragma-org/amaru at ac0fb25",
+   "era_tag": null,
+   "block_number": 2651407,
+   "slot": 69638382,
+   "protocol_version": [
+    9,
+    1
+   ],
+   "c0": 492,
+   "issue_number": 5,
+   "check_2": true,
+   "evolutions_that_verify": [
+    45
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 537,
+     "t": 45,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 805,
+     "t": 313,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129440,
+    129680
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0014350542695027563,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "preprod_70070331.cbor",
+   "source": "pragma-org/amaru at ac0fb25",
+   "era_tag": null,
+   "block_number": 2667636,
+   "slot": 70070331,
+   "protocol_version": [
+    9,
+    1
+   ],
+   "c0": 505,
+   "issue_number": 7,
+   "check_2": true,
+   "evolutions_that_verify": [
+    35
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 540,
+     "t": 35,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 810,
+     "t": 305,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129521,
+    129759
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.00046395335468086044,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "preprod_70070379.cbor",
+   "source": "pragma-org/amaru at ac0fb25",
+   "era_tag": null,
+   "block_number": 2667637,
+   "slot": 70070379,
+   "protocol_version": [
+    10,
+    0
+   ],
+   "c0": 511,
+   "issue_number": 7,
+   "check_2": true,
+   "evolutions_that_verify": [
+    29
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 540,
+     "t": 29,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 810,
+     "t": 299,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129521,
+    129759
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0012020436225368112,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "preprod_70070426.cbor",
+   "source": "pragma-org/amaru at ac0fb25",
+   "era_tag": null,
+   "block_number": 2667638,
+   "slot": 70070426,
+   "protocol_version": [
+    9,
+    1
+   ],
+   "c0": 505,
+   "issue_number": 7,
+   "check_2": true,
+   "evolutions_that_verify": [
+    35
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 540,
+     "t": 35,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 811,
+     "t": 306,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129521,
+    129760
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0016876608022463237,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "preprod_70070464.cbor",
+   "source": "pragma-org/amaru at ac0fb25",
+   "era_tag": null,
+   "block_number": 2667639,
+   "slot": 70070464,
+   "protocol_version": [
+    9,
+    1
+   ],
+   "c0": 512,
+   "issue_number": 5,
+   "check_2": true,
+   "evolutions_that_verify": [
+    28
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 540,
+     "t": 28,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 811,
+     "t": 299,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129521,
+    129760
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 1.1246753140214946e-05,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "mainnet_blockheader_10817298.cbor",
+   "source": "pragma-org/amaru at ac0fb25",
+   "era_tag": null,
+   "block_number": 10817298,
+   "slot": 134402628,
+   "protocol_version": [
+    9,
+    1
+   ],
+   "c0": 1001,
+   "issue_number": 23,
+   "check_2": true,
+   "evolutions_that_verify": [
+    36
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 1037,
+     "t": 36,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 1555,
+     "t": 554,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129483,
+    129607
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 1.4702933941226929e-05,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage1.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 44697,
+   "slot": 1029948,
+   "protocol_version": [
+    7,
+    0
+   ],
+   "c0": 0,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    11
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 7,
+     "t": 7,
+     "check_1": true,
+     "check_3": false
+    },
+    "86400": {
+     "kp": 11,
+     "t": 11,
+     "check_1": true,
+     "check_3": true
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    85830,
+    93631
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0031137046000795357,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage2.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 46017,
+   "slot": 1058969,
+   "protocol_version": [
+    7,
+    0
+   ],
+   "c0": 0,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    12
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 8,
+     "t": 8,
+     "check_1": true,
+     "check_3": false
+    },
+    "86400": {
+     "kp": 12,
+     "t": 12,
+     "check_1": true,
+     "check_3": true
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    81460,
+    88247
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.003408920419497962,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage3.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 46021,
+   "slot": 1059129,
+   "protocol_version": [
+    7,
+    0
+   ],
+   "c0": 2,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    10
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 8,
+     "t": 6,
+     "check_1": true,
+     "check_3": false
+    },
+    "86400": {
+     "kp": 12,
+     "t": 10,
+     "check_1": true,
+     "check_3": true
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    81472,
+    88260
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0010170421070469422,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage4.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 3709969,
+   "slot": 63528520,
+   "protocol_version": [
+    7,
+    0
+   ],
+   "c0": 463,
+   "issue_number": 4,
+   "check_2": true,
+   "evolutions_that_verify": [
+    27
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 490,
+     "t": 27,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 735,
+     "t": 272,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129386,
+    129650
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0002463358791193334,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage5.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 3721973,
+   "slot": 63952144,
+   "protocol_version": [
+    7,
+    0
+   ],
+   "c0": 441,
+   "issue_number": 8,
+   "check_2": true,
+   "evolutions_that_verify": [
+    52
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 493,
+     "t": 52,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 740,
+     "t": 299,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129458,
+    129720
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0018629453630561782,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage6.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 281266,
+   "slot": 9952983,
+   "protocol_version": [
+    7,
+    0
+   ],
+   "c0": 63,
+   "issue_number": 1,
+   "check_2": true,
+   "evolutions_that_verify": [
+    52
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 76,
+     "t": 13,
+     "check_1": true,
+     "check_3": false
+    },
+    "86400": {
+     "kp": 115,
+     "t": 52,
+     "check_1": true,
+     "check_3": true
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    85802,
+    86547
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.005447517980517809,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage7.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 62560,
+   "slot": 1363368,
+   "protocol_version": [
+    8,
+    0
+   ],
+   "c0": 5,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    5
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 10,
+     "t": 5,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 15,
+     "t": 10,
+     "check_1": true,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    123943,
+    136336
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 5.419986516320582e-05,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage8.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 376687,
+   "slot": 7995211,
+   "protocol_version": [
+    8,
+    0
+   ],
+   "c0": 50,
+   "issue_number": 1,
+   "check_2": true,
+   "evolutions_that_verify": [
+    11
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 61,
+     "t": 11,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 92,
+     "t": 42,
+     "check_1": true,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    128956,
+    131069
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.00029358130544267826,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage9.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 8346782,
+   "slot": 83736403,
+   "protocol_version": [
+    8,
+    0
+   ],
+   "c0": 591,
+   "issue_number": 10,
+   "check_2": true,
+   "evolutions_that_verify": [
+    55
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 646,
+     "t": 55,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 969,
+     "t": 378,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129423,
+    129622
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 6.441050240106406e-05,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "babbage10.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 6,
+   "block_number": 1009191,
+   "slot": 23003798,
+   "protocol_version": [
+    8,
+    0
+   ],
+   "c0": 161,
+   "issue_number": 3,
+   "check_2": true,
+   "evolutions_that_verify": [
+    16
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 177,
+     "t": 16,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 266,
+     "t": 105,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129235,
+    129964
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.00016466987414174937,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "conway1.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 7,
+   "block_number": 1093546,
+   "slot": 22075282,
+   "protocol_version": [
+    9,
+    0
+   ],
+   "c0": 165,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    5
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 170,
+     "t": 5,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 255,
+     "t": 90,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129096,
+    129854
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.001251450180198562,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "conway2.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 7,
+   "block_number": 1183499,
+   "slot": 23971491,
+   "protocol_version": [
+    9,
+    0
+   ],
+   "c0": 161,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    23
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 184,
+     "t": 23,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 277,
+     "t": 116,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129576,
+    130279
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.001935665561654685,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "conway3.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 7,
+   "block_number": 1392116,
+   "slot": 27953668,
+   "protocol_version": [
+    9,
+    0
+   ],
+   "c0": 202,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    13
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 215,
+     "t": 13,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 323,
+     "t": 121,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129416,
+    130017
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.0023345122327020004,
+   "leader_value_below_f": true
+  },
+  {
+   "file": "conway4.block",
+   "source": "txpipe/pallas at ec60e79",
+   "era_tag": 7,
+   "block_number": 1557848,
+   "slot": 31412056,
+   "protocol_version": [
+    10,
+    0
+   ],
+   "c0": 202,
+   "issue_number": 0,
+   "check_2": true,
+   "evolutions_that_verify": [
+    40
+   ],
+   "by_slots_per_kes_period": {
+    "129600": {
+     "kp": 242,
+     "t": 40,
+     "check_1": true,
+     "check_3": true
+    },
+    "86400": {
+     "kp": 363,
+     "t": 161,
+     "check_1": false,
+     "check_3": false
+    }
+   },
+   "slots_per_kes_period_range_that_fits": [
+    129268,
+    129801
+   ],
+   "shortest_form": true,
+   "vrf_output_is_hash_of_gamma": true,
+   "leader_value": 0.001664388964641127,
+   "leader_value_below_f": true
+  }
+ ]
+}

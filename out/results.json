@@ -1,0 +1,1724 @@
+{
+ "summary": {
+  "assumptions": {
+   "vrf_input": "hash-concat",
+   "ocert_message": "raw",
+   "leader_range_bits": 256,
+   "vrf_keyhash_size": 32,
+   "leader_arithmetic": "exact"
+  },
+  "tally": {
+   "agree": 89,
+   "agree+extra": 18
+  },
+  "tally with the node's arithmetic in check 7": {
+   "agree": 89,
+   "agree+extra": 18
+  },
+  "cases where the node's arithmetic changes a failure": [],
+  "order of the expected reasons": {
+   "vrf-first": {
+    "order": [
+     4,
+     5,
+     6,
+     7,
+     1,
+     2,
+     3,
+     8
+    ],
+    "cases whose expected reason is the first failure": 63,
+    "cases where another reason would come first": []
+   },
+   "node": {
+    "order": [
+     1,
+     2,
+     3,
+     8,
+     4,
+     5,
+     6,
+     7
+    ],
+    "cases whose expected reason is the first failure": 58,
+    "cases where another reason would come first": [
+     76,
+     102,
+     103,
+     104,
+     105
+    ]
+   },
+   "cases with an expected reason": 63
+  },
+  "by_mutation": {
+   "MutateColdKey": {
+    "agree": 11
+   },
+   "MutateCounterOver1": {
+    "agree": 9
+   },
+   "MutateCounterUnder": {
+    "agree": 11
+   },
+   "MutateKESKey": {
+    "agree": 10
+   },
+   "MutateKESPeriod": {
+    "agree": 2
+   },
+   "MutateKESPeriodBefore": {
+    "agree+extra": 14
+   },
+   "NoMutation": {
+    "agree": 42
+   },
+   "hand-written": {
+    "agree": 4,
+    "agree+extra": 4
+   }
+  },
+  "facts": {
+   "cases": 107,
+   "decoded headers": 106,
+   "VRF output lengths": {
+    "64": 105,
+    "63": 1
+   },
+   "evolution t = kp - c0, min and max over decoded headers": [
+    -6110331938876660754,
+    6688115950279788
+   ],
+   "headers whose pool has no entry in ocertCounters": 11,
+   "header_body is in shortest definite-length CBOR form": 106
+  },
+  "experiments": {
+   "O1 VRF input: proofs that verify, of 106 decoded headers": {
+    "hash-concat": 102,
+    "xor-pad-left": 0,
+    "xor-pad-right": 0
+   },
+   "O2 certificate bytes: cold-key signatures that verify, of 106": {
+    "raw": 95,
+    "cbor": 0
+   },
+   "O3 leader value range (sigma = 1)": {
+    "range 2^256": {
+     "expected InsufficientLeaderStake: not entitled": 1,
+     "expected pass: entitled": 42,
+     "other expectation: entitled": 61,
+     "other expectation: not entitled": 2
+    },
+    "range 2^512": {
+     "expected InsufficientLeaderStake: entitled": 1,
+     "expected pass: entitled": 42,
+     "other expectation: entitled": 63
+    }
+   },
+   "O4 KES layout, depth 6: body signatures": {
+    "does not verify (expected InvalidKesSignature)": 10,
+    "does not verify (expected KESAfterEnd)": 13,
+    "does not verify (expected KESBeforeStart)": 2,
+    "does not verify (expected VRFKeyBadProof)": 4,
+    "does not verify (expected VRFLeaderValueTooBig)": 1,
+    "verifies (expected CounterOverIncremented)": 9,
+    "verifies (expected CounterTooSmall)": 11,
+    "verifies (expected InvalidSignature)": 11,
+    "verifies (expected VRFKeyUnknown)": 1,
+    "verifies (expected VRFKeyWrongVRFKey)": 1,
+    "verifies (expected no-ledger-view)": 1,
+    "verifies (expected pass)": 42
+   },
+   "O6 VRF key hash equals context.vrfVKeyHash, of 106": {
+    "Blake2b-256": 105,
+    "Blake2b-224": 0
+   }
+  }
+ },
+ "cases": [
+  {
+   "index": 0,
+   "title": "haskell vector 0 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=69"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 1,
+   "title": "haskell vector 1 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 2,
+   "title": "haskell vector 2 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 3,
+   "title": "haskell vector 3 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=3511334262431197672"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 4,
+   "title": "haskell vector 4 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 5,
+   "title": "haskell vector 5 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 6,
+   "title": "haskell vector 6 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=3"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 7,
+   "title": "haskell vector 8 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 8,
+   "title": "haskell vector 9 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 9,
+   "title": "haskell vector 10 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 10,
+   "title": "haskell vector 11 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=36"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 11,
+   "title": "haskell vector 12 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=8781859413232766 >= c0+MaxKESEvo=5960186907149405"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=2821672506083755"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 12,
+   "title": "haskell vector 13 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 13,
+   "title": "haskell vector 14 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 14,
+   "title": "haskell vector 15 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=9235665290353998 >= c0+MaxKESEvo=8674075671631714"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=561589618722678"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 15,
+   "title": "haskell vector 16 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=7548708098834634 >= c0+MaxKESEvo=2698164928407726"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=4850543170427302"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 16,
+   "title": "haskell vector 17 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 17,
+   "title": "haskell vector 18 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=5259665417499814145"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 18,
+   "title": "haskell vector 19 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=25"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 19,
+   "title": "haskell vector 20 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 20,
+   "title": "haskell vector 21 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 21,
+   "title": "haskell vector 22 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 22,
+   "title": "haskell vector 23 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 23,
+   "title": "haskell vector 24 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 24,
+   "title": "haskell vector 25 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=17"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 25,
+   "title": "haskell vector 26 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=17"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 26,
+   "title": "haskell vector 27 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=67"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 27,
+   "title": "haskell vector 28 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 28,
+   "title": "haskell vector 29 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 29,
+   "title": "haskell vector 30 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 30,
+   "title": "haskell vector 31 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=7157576911019749 >= c0+MaxKESEvo=6378916574586497"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=778660336433646"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 31,
+   "title": "haskell vector 32 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=9393310709468920 >= c0+MaxKESEvo=7729852579574906"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=1663458129894408"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 32,
+   "title": "haskell vector 33 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 33,
+   "title": "haskell vector 34 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 34,
+   "title": "haskell vector 35 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 35,
+   "title": "haskell vector 36 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 36,
+   "title": "haskell vector 37 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=4228530938081099 >= c0+MaxKESEvo=2161475297682826"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=2067055640398667"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 37,
+   "title": "haskell vector 38 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=3229312795294828690"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 38,
+   "title": "haskell vector 39 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 39,
+   "title": "haskell vector 40 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=1910734976307440238"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 40,
+   "title": "haskell vector 41 (MutateKESPeriod)",
+   "mutation": "MutateKESPeriod",
+   "expected": {
+    "error": "StartsInTheFuture"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESBeforeStart",
+     "kp=4295570929890416 < c0=5838002705188483613"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 41,
+   "title": "haskell vector 42 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 42,
+   "title": "haskell vector 43 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=10429532540881038 >= c0+MaxKESEvo=10210530194705086"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=219002346176346"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 43,
+   "title": "haskell vector 44 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 44,
+   "title": "haskell vector 45 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 45,
+   "title": "haskell vector 46 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 46,
+   "title": "haskell vector 47 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 47,
+   "title": "haskell vector 48 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=9737166046342034 >= c0+MaxKESEvo=9444578466851427"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=292587579491001"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 48,
+   "title": "haskell vector 49 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=4256942886489651040"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 49,
+   "title": "haskell vector 50 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 50,
+   "title": "haskell vector 51 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 51,
+   "title": "haskell vector 52 (MutateKESPeriod)",
+   "mutation": "MutateKESPeriod",
+   "expected": {
+    "error": "StartsInTheFuture"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESBeforeStart",
+     "kp=4740740593945799 < c0=6115072679470606553"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 52,
+   "title": "haskell vector 53 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 53,
+   "title": "haskell vector 54 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=7580778910074020 >= c0+MaxKESEvo=892662959794626"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=6688115950279788"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 54,
+   "title": "haskell vector 55 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 55,
+   "title": "haskell vector 56 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 56,
+   "title": "haskell vector 57 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 57,
+   "title": "haskell vector 58 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 58,
+   "title": "haskell vector 59 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 59,
+   "title": "haskell vector 60 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=17121570428064814318"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 60,
+   "title": "haskell vector 61 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=6527433813616849 >= c0+MaxKESEvo=5896170427320320"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=631263386296923"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 61,
+   "title": "haskell vector 62 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 62,
+   "title": "haskell vector 63 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=43"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 63,
+   "title": "haskell vector 64 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=10415222015007237744"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 64,
+   "title": "haskell vector 65 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=16018479185932218477"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 65,
+   "title": "haskell vector 66 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 66,
+   "title": "haskell vector 67 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 67,
+   "title": "haskell vector 68 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 68,
+   "title": "haskell vector 69 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 69,
+   "title": "haskell vector 70 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=9429763202222688009"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 70,
+   "title": "haskell vector 71 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 71,
+   "title": "haskell vector 72 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 72,
+   "title": "haskell vector 73 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 73,
+   "title": "haskell vector 74 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 74,
+   "title": "haskell vector 75 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 75,
+   "title": "haskell vector 76 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 76,
+   "title": "haskell vector 77 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "InsufficientLeaderStake"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=8308313671150175 >= c0+MaxKESEvo=8103145262767770"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=205168408382799"
+    ],
+    [
+     7,
+     "VRFLeaderValueTooBig",
+     "p >= 1 - (1 - f)^sigma"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 77,
+   "title": "haskell vector 78 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 78,
+   "title": "haskell vector 79 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=16011432453095244352"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 79,
+   "title": "haskell vector 80 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=10351929796424802 >= c0+MaxKESEvo=10307685184512178"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=44244611913018"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 80,
+   "title": "haskell vector 81 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 81,
+   "title": "haskell vector 82 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=9290762767244993 >= c0+MaxKESEvo=8715078402740841"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=575684364504546"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 82,
+   "title": "haskell vector 83 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 83,
+   "title": "haskell vector 84 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 84,
+   "title": "haskell vector 85 (MutateCounterUnder)",
+   "mutation": "MutateCounterUnder",
+   "expected": {
+    "error": "SequenceNumberTooSmall"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterTooSmall",
+     "n=73 < m=3260102973123051850"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 85,
+   "title": "haskell vector 86 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 86,
+   "title": "haskell vector 87 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 87,
+   "title": "haskell vector 88 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 88,
+   "title": "haskell vector 89 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 89,
+   "title": "haskell vector 90 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 90,
+   "title": "haskell vector 91 (MutateColdKey)",
+   "mutation": "MutateColdKey",
+   "expected": {
+    "error": "InvalidSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     2,
+     "InvalidSignature",
+     "sigma does not verify under issuer_vkey"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 91,
+   "title": "haskell vector 92 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 92,
+   "title": "haskell vector 93 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 93,
+   "title": "haskell vector 94 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 94,
+   "title": "haskell vector 95 (MutateKESKey)",
+   "mutation": "MutateKESKey",
+   "expected": {
+    "error": "InvalidKesSignature"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 95,
+   "title": "haskell vector 96 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 96,
+   "title": "haskell vector 97 (NoMutation)",
+   "mutation": "NoMutation",
+   "expected": "pass",
+   "model_status": "pass",
+   "model_failures": [],
+   "verdict": "agree"
+  },
+  {
+   "index": 97,
+   "title": "haskell vector 98 (MutateKESPeriodBefore)",
+   "mutation": "MutateKESPeriodBefore",
+   "expected": {
+    "error": "Expired"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     1,
+     "KESAfterEnd",
+     "kp=9500588370101226 >= c0+MaxKESEvo=8803029200593302"
+    ],
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=697559169508318"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 98,
+   "title": "haskell vector 99 (MutateCounterOver1)",
+   "mutation": "MutateCounterOver1",
+   "expected": {
+    "error": "SequenceNumberTooFarAhead"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     8,
+     "CounterOverIncremented",
+     "n=73 > m+1=16"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 99,
+   "title": "ledger has no entry for the issuing pool",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "UnknownPool"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     4,
+     "VRFKeyUnknown",
+     "no entry for the pool in the stake distribution"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 100,
+   "title": "registered VRF key hash differs from the header's declared VRF key",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "KnownLeaderVrf"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     5,
+     "VRFKeyWrongVRFKey",
+     "hash of vrf_vkey differs from the registered hash"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 101,
+   "title": "operational certificate signature has wrong byte length",
+   "mutation": "hand-written",
+   "expected": {
+    "decodeError": "expected exactly 64 bytes, got 63"
+   },
+   "model_status": "decode",
+   "model_failures": [
+    [
+     0,
+     "DecodeError",
+     "operational_cert sigma: expected exactly 64 bytes, got 63"
+    ]
+   ],
+   "verdict": "agree"
+  },
+  {
+   "index": 102,
+   "title": "VRF proof: declared proof hash has wrong byte length",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "VrfProof(TryFromSliceError)"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ],
+    [
+     6,
+     "VRFKeyBadProof",
+     "the output in the header is not the one the proof certifies"
+    ],
+    [
+     7,
+     "VRFLeaderValueTooBig",
+     "p >= 1 - (1 - f)^sigma"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 103,
+   "title": "VRF proof: gamma point not on curve",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "VrfProof(MalformedProof"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ],
+    [
+     6,
+     "VRFKeyBadProof",
+     "Gamma is not a curve point"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 104,
+   "title": "VRF proof: c/s response bytes scrambled",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "VrfProof(InvalidProof"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ],
+    [
+     6,
+     "VRFKeyBadProof",
+     "challenge does not match"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 105,
+   "title": "VRF proof: declared hash disagrees with computed hash",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "VrfProof(ProofMismatch"
+   },
+   "model_status": "fail",
+   "model_failures": [
+    [
+     3,
+     "InvalidKesSignature",
+     "body_signature does not verify at evolution t=0"
+    ],
+    [
+     6,
+     "VRFKeyBadProof",
+     "the output in the header is not the one the proof certifies"
+    ],
+    [
+     7,
+     "VRFLeaderValueTooBig",
+     "p >= 1 - (1 - f)^sigma"
+    ]
+   ],
+   "verdict": "agree+extra"
+  },
+  {
+   "index": 106,
+   "title": "ledger returns an error from get_pool",
+   "mutation": "hand-written",
+   "expected": {
+    "error": "PoolError"
+   },
+   "model_status": "no-ledger-view",
+   "model_failures": [],
+   "verdict": "agree"
+  }
+ ]
+}

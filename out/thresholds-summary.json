@@ -1,0 +1,46 @@
+{
+ "file header": "# Cardano non-integral-1.0.0.0, cardano-protocol-0.1.0.0, cardano-ledger-core-1.21.0.0; f=1/20; stake_numerator stake_denominator certified_natural eligible sigma_raw log_raw reciprocal_raw exponent_raw ordering iterations",
+ "rows": 16,
+ "exact mode agrees with the file": 12,
+ "node mode agrees with the file": 16,
+ "node mode: all six intermediate values equal the file's": 16,
+ "rows where exact mode differs": [
+  2,
+  6,
+  10,
+  14
+ ],
+ "ln(0.95), exact to 60 digits": "-0.051293294387550533426196144254687238439222361689899411616047",
+ "ln(0.95), node (34 digits)": "-0.0512932943875505334261962382072846",
+ "relative difference": "1.83e-24",
+ "boundaries": {
+  "1/2": {
+   "largest winning value, node mode": "2931921182127356605124805567179037765694055864783790725199616097393573858374",
+   "largest winning value, exact mode": "2931921182127356605124800265426133919780230590733399476629633985852629595423",
+   "values where the two modes differ": "5301752903845913825274050391248569982111540944262951",
+   "as a share of all values": "4.58e-26",
+   "share that the logarithm's error alone would explain": "4.58e-26"
+  },
+  "1/3": {
+   "largest winning value, node mode": "1962956998846591905535085628410160294139768371758753777856225283307809972526",
+   "largest winning value, exact mode": "1962956998846591905535082063562680692943087716945687750393466924234037788814",
+   "values where the two modes differ": "3564847479601196680654813066027462758359073772183712",
+   "as a share of all values": "3.08e-26",
+   "share that the logarithm's error alone would explain": "3.08e-26"
+  },
+  "1/10000000000": {
+   "largest winning value, node mode": "593935772098394887207552216345326808414000023371482969336596720077",
+   "largest winning value, exact mode": "593935772098394887207549499035656977145472952717668731341882964489",
+   "values where the two modes differ": "2717309669831268527070653814237994713755588",
+   "as a share of all values": "2.35e-35",
+   "share that the logarithm's error alone would explain": "9.40e-36"
+  },
+  "1/45000000000000000": {
+   "largest winning value, node mode": "131985727133315145925297253918750128237107072210731887550062",
+   "largest winning value, exact mode": "131985727133315140664295259546536076085672034218165417411530",
+   "values where the two modes differ": "5261001994372214052151435037992566470138532",
+   "as a share of all values": "4.54e-35",
+   "share that the logarithm's error alone would explain": "2.09e-42"
+  }
+ }
+}

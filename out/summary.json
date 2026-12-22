@@ -1,0 +1,138 @@
+{
+ "assumptions": {
+  "vrf_input": "hash-concat",
+  "ocert_message": "raw",
+  "leader_range_bits": 256,
+  "vrf_keyhash_size": 32,
+  "leader_arithmetic": "exact"
+ },
+ "tally": {
+  "agree": 89,
+  "agree+extra": 18
+ },
+ "tally with the node's arithmetic in check 7": {
+  "agree": 89,
+  "agree+extra": 18
+ },
+ "cases where the node's arithmetic changes a failure": [],
+ "order of the expected reasons": {
+  "vrf-first": {
+   "order": [
+    4,
+    5,
+    6,
+    7,
+    1,
+    2,
+    3,
+    8
+   ],
+   "cases whose expected reason is the first failure": 63,
+   "cases where another reason would come first": []
+  },
+  "node": {
+   "order": [
+    1,
+    2,
+    3,
+    8,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cases whose expected reason is the first failure": 58,
+   "cases where another reason would come first": [
+    76,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  "cases with an expected reason": 63
+ },
+ "by_mutation": {
+  "MutateColdKey": {
+   "agree": 11
+  },
+  "MutateCounterOver1": {
+   "agree": 9
+  },
+  "MutateCounterUnder": {
+   "agree": 11
+  },
+  "MutateKESKey": {
+   "agree": 10
+  },
+  "MutateKESPeriod": {
+   "agree": 2
+  },
+  "MutateKESPeriodBefore": {
+   "agree+extra": 14
+  },
+  "NoMutation": {
+   "agree": 42
+  },
+  "hand-written": {
+   "agree": 4,
+   "agree+extra": 4
+  }
+ },
+ "facts": {
+  "cases": 107,
+  "decoded headers": 106,
+  "VRF output lengths": {
+   "64": 105,
+   "63": 1
+  },
+  "evolution t = kp - c0, min and max over decoded headers": [
+   -6110331938876660754,
+   6688115950279788
+  ],
+  "headers whose pool has no entry in ocertCounters": 11,
+  "header_body is in shortest definite-length CBOR form": 106
+ },
+ "experiments": {
+  "O1 VRF input: proofs that verify, of 106 decoded headers": {
+   "hash-concat": 102,
+   "xor-pad-left": 0,
+   "xor-pad-right": 0
+  },
+  "O2 certificate bytes: cold-key signatures that verify, of 106": {
+   "raw": 95,
+   "cbor": 0
+  },
+  "O3 leader value range (sigma = 1)": {
+   "range 2^256": {
+    "expected InsufficientLeaderStake: not entitled": 1,
+    "expected pass: entitled": 42,
+    "other expectation: entitled": 61,
+    "other expectation: not entitled": 2
+   },
+   "range 2^512": {
+    "expected InsufficientLeaderStake: entitled": 1,
+    "expected pass: entitled": 42,
+    "other expectation: entitled": 63
+   }
+  },
+  "O4 KES layout, depth 6: body signatures": {
+   "does not verify (expected InvalidKesSignature)": 10,
+   "does not verify (expected KESAfterEnd)": 13,
+   "does not verify (expected KESBeforeStart)": 2,
+   "does not verify (expected VRFKeyBadProof)": 4,
+   "does not verify (expected VRFLeaderValueTooBig)": 1,
+   "verifies (expected CounterOverIncremented)": 9,
+   "verifies (expected CounterTooSmall)": 11,
+   "verifies (expected InvalidSignature)": 11,
+   "verifies (expected VRFKeyUnknown)": 1,
+   "verifies (expected VRFKeyWrongVRFKey)": 1,
+   "verifies (expected no-ledger-view)": 1,
+   "verifies (expected pass)": 42
+  },
+  "O6 VRF key hash equals context.vrfVKeyHash, of 106": {
+   "Blake2b-256": 105,
+   "Blake2b-224": 0
+  }
+ }
+}
